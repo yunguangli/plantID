@@ -409,10 +409,11 @@ async def main(page: ft.Page):
         page.update()
         data = await camera.take_picture()
         if data:
+            camera_status.value = "Camera ready."
             _set_selected_image(data, "camera_photo.jpg", "Camera")
             await page.push_route("/preview")
         else:
-            camera_status.value = "Capture failed â€” no image data returned."
+            camera_status.value = "Capture failed — no image data returned."
         page.update()
 
     async def on_camera_state_change(e: fc.CameraStateEvent):
@@ -709,9 +710,13 @@ async def main(page: ft.Page):
             page.appbar = _make_app_bar("Camera", back_to_home=True)
             page.navigation_bar = None
             page.update()
-            # Initialize camera only the first time /camera is entered.
-            if not camera_initialized:
+            if not available_cameras:
+                # First visit: discover cameras and initialize.
                 await get_cameras()
+            else:
+                # Subsequent visits: re-initialize the controller so the
+                # camera is ready after a previous take_picture() call.
+                await init_camera()
             return  # Already called page.update() above
 
         elif route == "/preview":

@@ -39,8 +39,9 @@ def build_camera_view(
                     ft.Container(
                         bgcolor=ft.Colors.GREY_900,
                         padding=ft.Padding.symmetric(horizontal=16, vertical=14),
+                        expand=False,
                         content=ft.Column(
-                            horizontal_alignment=ft.CrossAxisAlignment.CENTER,
+                            horizontal_alignment=ft.CrossAxisAlignment.STRETCH,
                             spacing=10,
                             controls=[
                                 camera_selector,
